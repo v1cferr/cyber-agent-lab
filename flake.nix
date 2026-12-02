@@ -35,6 +35,12 @@
               pkgs.zlib
             ];
           };
+
+          # Materialize .venv exactly as described by uv.lock (fails if the lock is stale).
+          shellHook = ''
+            uv sync --frozen --quiet
+            source .venv/bin/activate
+          '';
         };
       });
 

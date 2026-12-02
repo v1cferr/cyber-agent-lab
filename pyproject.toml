@@ -1,0 +1,62 @@
+[project]
+name = "cyber-agent-lab"
+version = "0.1.0"
+description = "Local-first cybersecurity research lab for evaluating LLMs and AI agents in authorized CTF environments using LangChain, LangGraph, and reproducible benchmarks."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "v1cferr" }]
+requires-python = ">=3.13,<3.14"
+# Runtime dependencies are added in the milestone that first uses them
+# (LangChain, LangGraph and Pydantic arrive in M2). M0 needs only the stdlib.
+dependencies = []
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Repository = "https://github.com/v1cferr/cyber-agent-lab"
+
+[project.scripts]
+cyber-agent-lab = "cyber_agent_lab.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "S",   # flake8-bandit (security)
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests use assert by design and spawn git with fixed argument lists.
+"tests/**" = ["S101", "S603", "S607"]
+# The CLI runs `git` with fixed argument lists and no shell.
+"src/cyber_agent_lab/cli.py" = ["S603", "S607"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2,<10",
+    "ruff>=0.17.6,<0.18",
+]
