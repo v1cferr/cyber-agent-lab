@@ -24,6 +24,8 @@
             pkgs.nixfmt
             # GPU validation: `vulkaninfo --summary` must list the Arc B580.
             pkgs.vulkan-tools
+            # Local inference server (llama-server) built with the Vulkan backend.
+            pkgs.llama-cpp-vulkan
           ];
 
           env = {
