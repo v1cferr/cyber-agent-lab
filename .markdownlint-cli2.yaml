@@ -1,6 +1,12 @@
 # markdownlint-cli2 configuration.
 # Tables must be aligned with leading and trailing pipes (house style).
 config:
+  # Same width as ruff; tables and code blocks are exempt because aligned
+  # tables and URLs cannot always be wrapped.
+  MD013:
+    line_length: 100
+    tables: false
+    code_blocks: false
   MD055:
     style: leading_and_trailing
   MD060:
