@@ -22,6 +22,8 @@
             pkgs.git
             pkgs.markdownlint-cli2
             pkgs.nixfmt
+            # GPU validation: `vulkaninfo --summary` must list the Arc B580.
+            pkgs.vulkan-tools
           ];
 
           env = {
