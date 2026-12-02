@@ -1,0 +1,10 @@
+# markdownlint-cli2 configuration.
+# Tables must be aligned with leading and trailing pipes (house style).
+config:
+  MD055:
+    style: leading_and_trailing
+  MD060:
+    style: aligned
+ignores:
+  - ".venv/**"
+  - ".claude/**"
