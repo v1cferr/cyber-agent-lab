@@ -161,11 +161,11 @@ content is treated as untrusted input. See the [threat model](docs/threat-model.
 | M0        | Repository bootstrap                           | Done    |
 | M1        | Local inference: Vulkan, llama.cpp, first GGUF | Next    |
 | M2        | LangChain fundamentals                         | Planned |
-| M3        | LangGraph fundamentals                         | Planned |
+| M3        | LangGraph fundamentals and local tracing UI    | Planned |
 | M4        | Controlled CTF lab with isolation              | Planned |
 | M5        | Evaluation framework (Inspect AI)              | Planned |
 | M6        | Comparative research                           | Planned |
-| M7        | Observability                                  | Planned |
+| M7        | Observability (OpenTelemetry, MLflow, Grafana) | Planned |
 | M8        | Research publication                           | Planned |
 
 Details in [docs/roadmap.md](docs/roadmap.md).

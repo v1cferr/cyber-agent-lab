@@ -28,11 +28,19 @@ Each milestone leaves the repository building, tested and committed.
 - [ ] Messages, prompt templates, structured output with Pydantic
 - [ ] Restricted tools and tool calling, streaming, error handling, callbacks
 - [ ] Raw HTTP vs. LangChain comparison
+- [ ] Custom callback handler that prints LLM, token and tool events (tracing from first principles)
+- [ ] Test that fails if LangSmith cloud tracing is enabled (`LANGSMITH_TRACING`,
+      `LANGCHAIN_TRACING_V2`), so traces can never leave the machine by accident
 
 ## M3: LangGraph fundamentals
 
 - [ ] First `StateGraph`: load, analyze, validate, evaluate
 - [ ] Reducers, checkpointing, interrupts and human-in-the-loop, recursion limits
+- [ ] Inspect transitions: `draw_mermaid()`, `stream_mode="updates"`, checkpoint history
+- [ ] Local tracing UI, brought forward from M7 because watching a graph run node by node is
+      the clearest way to learn it. Leading candidate: Arize Phoenix (open-source,
+      OpenTelemetry-based); alternative: MLflow Tracing. Decide in an ADR after comparing both
+      on real traces. Cloud tracing services are out of scope.
 
 ## M4: Controlled CTF lab
 
@@ -49,7 +57,8 @@ Each milestone leaves the repository building, tested and committed.
 
 ## M7: Observability
 
-- [ ] Evaluate SQLite, OpenTelemetry, MLflow and Grafana
+- [ ] Build on the M3 tracing UI: evaluate SQLite run storage, OpenTelemetry export, MLflow
+      experiment tracking and Grafana dashboards
 
 ## M8: Research publication
 
